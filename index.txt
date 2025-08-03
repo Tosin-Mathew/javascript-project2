@@ -1,0 +1,104 @@
+Here are implementations of all the requested functions in Python:
+
+### String Manipulation Functions
+
+```python
+# 1. Reverse a String
+def reverse_string(s):
+    return s[::-1]
+
+# 2. Count Characters
+def count_characters(s):
+    return len(s)
+
+# 3. Capitalize Words
+def capitalize_words(sentence):
+    return ' '.join(word.capitalize() for word in sentence.split())
+```
+
+### Array Functions
+
+```python
+# 1. Find Maximum and Minimum
+def find_max(arr):
+    return max(arr)
+
+def find_min(arr):
+    return min(arr)
+
+# 2. Sum of Array
+def array_sum(arr):
+    return sum(arr)
+
+# 3. Filter Array
+def filter_array(arr, condition):
+    return [x for x in arr if condition(x)]
+```
+
+### Mathematical Functions
+
+```python
+# 1. Factorial
+def factorial(n):
+    if n == 0 or n == 1:
+        return 1
+    return n * factorial(n - 1)
+
+# 2. Prime Number Check
+def is_prime(n):
+    if n <= 1:
+        return False
+    for i in range(2, int(n**0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+# 3. Fibonacci Sequence
+def fibonacci_sequence(n_terms):
+    sequence = []
+    a, b = 0, 1
+    for _ in range(n_terms):
+        sequence.append(a)
+        a, b = b, a + b
+    return sequence
+```
+
+### Example Usage
+
+```python
+# String examples
+print(reverse_string("hello"))  # "olleh"
+print(count_characters("hello"))  # 5
+print(capitalize_words("hello world"))  # "Hello World"
+
+# Array examples
+numbers = [3, 1, 4, 1, 5, 9]
+print(find_max(numbers))  # 9
+print(find_min(numbers))  # 1
+print(array_sum(numbers))  # 23
+print(filter_array(numbers, lambda x: x > 3))  # [4, 5, 9]
+
+# Math examples
+print(factorial(5))  # 120
+print(is_prime(7))  # True
+print(is_prime(8))  # False
+print(fibonacci_sequence(10))  # [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
+```
+
+### Key Features:
+
+1. **String Functions**:
+   - `reverse_string`: Uses Python slicing for efficient reversal
+   - `count_characters`: Uses built-in `len()` function
+   - `capitalize_words`: Splits sentence and capitalizes each word
+
+2. **Array Functions**:
+   - Uses Python built-ins (`max`, `min`, `sum`) where appropriate
+   - `filter_array` takes a condition function for flexible filtering
+
+3. **Mathematical Functions**:
+   - `factorial`: Recursive implementation
+   - `is_prime`: Efficient checking up to square root
+   - `fibonacci_sequence`: Iterative generation with O(n) complexity
+
+All functions are self-contained and can be easily integrated into larger programs. The examples demonstrate how to call each function with sample inputs.
